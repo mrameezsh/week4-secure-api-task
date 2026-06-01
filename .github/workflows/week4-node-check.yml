@@ -1,0 +1,30 @@
+name: Week 4 Node Security Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax-and-audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high

@@ -1,0 +1,12 @@
+[week4-api-auth]
+enabled = true
+filter = week4-api-auth
+logpath = /var/log/week4-secure-api/auth.log
+port = http,https,5000
+maxretry = 5
+findtime = 10m
+bantime = 30m
+
+# Alert action: bans IP and sends email with whois/log lines if mail is configured.
+# To make email alerts work, configure an MTA such as postfix/mailutils on the server.
+action = %(action_mwl)s
